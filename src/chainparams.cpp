@@ -123,16 +123,16 @@ public:
         consensus.fAllowLegacyBlocks = true;
         consensus.nHeightEffective = 675000;
 
-        // Blocks 680000 - 690000 are Digishield without AuxPoW
+        // Blocks 680000 - 690000 are without AuxPoW
         digishieldConsensus = consensus;
-        digishieldConsensus.nHeightEffective = 680000;
+        digishieldConsensus.nHeightEffective = 630000;
         digishieldConsensus.fSimplifiedRewards = true;
-        digishieldConsensus.fDigishieldDifficultyCalculation = true;
-        digishieldConsensus.fPowAllowDigishieldMinDifficultyBlocks = true;
-        digishieldConsensus.fPowAllowMinDifficultyBlocks = true;
-        digishieldConsensus.nPowTargetTimespan = 2 * 60; // post-digishield: 2 min
-        digishieldConsensus.nPowTargetSpacing = 30;
-        digishieldConsensus.nCoinbaseMaturity = 80;
+        digishieldConsensus.fDigishieldDifficultyCalculation = false;
+        digishieldConsensus.fPowAllowDigishieldMinDifficultyBlocks = false;
+        digishieldConsensus.fPowAllowMinDifficultyBlocks = false;
+        digishieldConsensus.nPowTargetTimespan = 0.5 * 24 * 60 * 60;
+        digishieldConsensus.nPowTargetSpacing = 2.5 * 60;
+        digishieldConsensus.nCoinbaseMaturity = 1000;
 
         // Blocks 690000+ are AuxPoW
         auxpowConsensus = digishieldConsensus;
@@ -221,7 +221,6 @@ public:
             ( 333333, uint256S("0x5dc49c1298629a9b2e5915791b45aaca420bf52115fa0e6d66555c93fb3f1d4d"))
             ( 444444, uint256S("0xb4b7cabc8d571489148dbb4ec3c330688aa76c5cfd0d893c9f0da5c645bf3861"))
             ( 555555, uint256S("0xdb53c32f3c6068f48a239ab4e55c4c3923cf716450e14a4f25b0cf108cad7972"))
-            ( 633333, uint256S("0x3762e27c84ef721dda2f6cf1b5fc1c2b5bbbf5a38037674e3af87bfd15eb3b7f"))
         };
 
         chainTxData = ChainTxData{

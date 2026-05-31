@@ -33,7 +33,7 @@ bool AllowDigishieldMinDifficultyForBlock(const CBlockIndex* pindexLast, const C
     if (!params.fPowAllowDigishieldMinDifficultyBlocks)
         return false;
 
-    // Allow for a minimum block time if the elapsed time > 8*nTargetSpacing = 4mins at 30 sec block times
+    // Allow for a minimum block time if the elapsed time > 8*nTargetSpacing = 20mins at 2.5min block times
     return (pblock->GetBlockTime() > pindexLast->GetBlockTime() + params.nPowTargetSpacing*8);
 }
 
@@ -125,17 +125,10 @@ bool CheckAuxPowProofOfWork(const CBlockHeader& block, const Consensus::Params& 
 CAmount GetAustraliaCashBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
 {
     int halvings = nHeight / consensusParams.nSubsidyHalvingInterval;
-    int halvings5 = (nHeight - 1480000) / (consensusParams.nSubsidyHalvingInterval * 5);
 
     if (!consensusParams.fSimplifiedRewards)
     {
         // Old-style rewards - 50 per block
         return (50 * COIN) >> halvings;
-    } else if (nHeight < 1480000) {
-        // New-style 10 per block to finish 4 year emission schedule
-        return 10 * COIN;
-    } else {
-        // Constant inflation
-        return (5 * COIN) >> halvings5;
     }
 }
