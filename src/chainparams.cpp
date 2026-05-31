@@ -125,7 +125,7 @@ public:
 
         // Blocks 680000 - 690000 are without AuxPoW
         digishieldConsensus = consensus;
-        digishieldConsensus.nHeightEffective = 630000;
+        digishieldConsensus.nHeightEffective = 700000;
         digishieldConsensus.fSimplifiedRewards = true;
         digishieldConsensus.fDigishieldDifficultyCalculation = false;
         digishieldConsensus.fPowAllowDigishieldMinDifficultyBlocks = false;
@@ -136,7 +136,7 @@ public:
 
         // Blocks 690000+ are AuxPoW
         auxpowConsensus = digishieldConsensus;
-        auxpowConsensus.nHeightEffective = 690000;
+        auxpowConsensus.nHeightEffective = 800000;
         auxpowConsensus.fStrictChainId = false;
         auxpowConsensus.fAllowLegacyBlocks = false;
 
