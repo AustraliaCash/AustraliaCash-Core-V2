@@ -1789,6 +1789,17 @@ bool ConnectBlock(const CBlock& block, CValidationState& state, CBlockIndex* pin
     AssertLockHeld(cs_main);
 
     const Consensus::Params& consensus = Params().GetConsensus(pindex->nHeight);
+    static const uint256 badBlock =
+        uint256S("e1e3aaee29df2c1c19bed6718b98b1c08fdf59a8156e3103f964e0394a30c91e");
+
+    if (pindex->GetBlockHash() == badBlock)
+    {
+        return state.DoS(100,
+                         error("%s: rejected hardcoded block", __func__),
+                         REJECT_INVALID,
+                         "bad-hardcoded-block");
+    }
+
     int64_t nTimeStart = GetTimeMicros();
 
     // Check it again in case a previous version let a bad block in

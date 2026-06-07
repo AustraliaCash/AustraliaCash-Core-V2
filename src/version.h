@@ -10,7 +10,7 @@
  */
 
 //      FS350 - AUXPOW Version
-static const int PROTOCOL_VERSION = 70351;
+static const int PROTOCOL_VERSION = 70352;
 
 //! initial proto version, to be increased after version/verack negotiation
 static const int INIT_PROTO_VERSION = 209;

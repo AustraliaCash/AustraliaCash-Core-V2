@@ -119,25 +119,23 @@ public:
 
         // AuxPoW parameters
         consensus.nAuxpowChainId = 0x2000;
-        consensus.fStrictChainId = false;
+        consensus.fStrictChainId = true;
         consensus.fAllowLegacyBlocks = true;
         consensus.nHeightEffective = 675000;
 
         // Blocks 680000 - 690000 are without AuxPoW
         digishieldConsensus = consensus;
-        digishieldConsensus.nHeightEffective = 700000;
+        digishieldConsensus.nHeightEffective = 678500;
         digishieldConsensus.fSimplifiedRewards = true;
-        digishieldConsensus.fDigishieldDifficultyCalculation = false;
-        digishieldConsensus.fPowAllowDigishieldMinDifficultyBlocks = false;
-        digishieldConsensus.fPowAllowMinDifficultyBlocks = false;
+        digishieldConsensus.fDigishieldDifficultyCalculation = true;
         digishieldConsensus.nPowTargetTimespan = 0.5 * 24 * 60 * 60;
         digishieldConsensus.nPowTargetSpacing = 2.5 * 60;
         digishieldConsensus.nCoinbaseMaturity = 1000;
 
         // Blocks 690000+ are AuxPoW
         auxpowConsensus = digishieldConsensus;
-        auxpowConsensus.nHeightEffective = 800000;
-        auxpowConsensus.fStrictChainId = false;
+        auxpowConsensus.nHeightEffective = 840000;
+        auxpowConsensus.fStrictChainId = true;
         auxpowConsensus.fAllowLegacyBlocks = false;
 
         // Assemble the binary search tree of consensus parameters
